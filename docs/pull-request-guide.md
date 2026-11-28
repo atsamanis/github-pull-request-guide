@@ -167,7 +167,7 @@ A pull request asks someone to review your branch before it is merged into `main
 
    - Your title and the pull request number, for example `#2`
    - A green **Open** label
-   - A line that says `wants to merge 1 commit into main from` and your branch name
+   - A line that says `wants to merge 1 commit into main from` and your branch name. If you made more than one commit, the number is higher.
 
 2. Select the **Files changed** tab.
 
