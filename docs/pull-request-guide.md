@@ -176,3 +176,28 @@ A pull request asks someone to review your branch before it is merged into `main
 3. Do not select **Merge pull request** yet. A reviewer normally checks your change first.
 
 Your pull request is open. A reviewer can now read your change and leave comments.
+
+## Troubleshooting
+
+### `fatal: The current branch ... has no upstream branch`
+
+You ran `git push` on a branch that has not been uploaded to GitHub before, so Git does not know where to send it.
+
+Git prints:
+
+```text
+fatal: The current branch improve-recipe-notes has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin improve-recipe-notes
+```
+
+Your branch name will be different.
+
+To fix it, run the command Git suggests, with your own branch name:
+
+```powershell
+git push --set-upstream origin improve-recipe-notes
+```
+
+Step 6 avoids this error by using `-u`, which does the same thing.
