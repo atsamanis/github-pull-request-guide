@@ -1,6 +1,6 @@
 # How to open a pull request on GitHub (Windows, VS Code)
 
-Propose a change to a file so that someone can review it before it is merged. About 15 minutes.
+Propose a change to a file so that someone can review it before it is merged. By the end, you will have a pull request open on GitHub. About 15 minutes.
 
 ## Before you start
 
@@ -19,7 +19,7 @@ You need:
 
 A branch keeps your change separate from the main version, so a reviewer can look at it first.
 
-Note: Replace `improve-recipe-notes` with a short name for your change. Use lowercase letters and hyphens, with no spaces.
+**Note:** Replace `improve-recipe-notes` with a short name for your change. Use lowercase letters and hyphens, with no spaces.
 
 1. In the terminal, run:
 
@@ -31,13 +31,148 @@ Note: Replace `improve-recipe-notes` with a short name for your change. Use lowe
 
 ### 2. Edit a file
 
-Change the file you want to propose an update to.
+Change the file you want to propose an update to. Git only sees changes that have been saved.
 
 1. In the Explorer panel on the left, click the file you want to change. It opens in the editor.
-2. Edit the text.
 
-   A white dot appears on the file's tab next to the name, where X was. It means the file has unsaved changes.
+2. Change some of the text in the file.
 
-3. Press `Ctrl+S` to save. Git only sees changes that have been saved.
+   A white dot appears on the file's tab in place of the X. It means the file has unsaved changes.
+
+3. Press `Ctrl+S` to save.
 
    The white dot disappears.
+
+### 3. Check your change
+
+Before you record your change in Git, check exactly what changed.
+
+1. In the terminal, run:
+
+   ```powershell
+   git status
+   ```
+
+   Git lists your file under `Changes not staged for commit`, with `modified:` in front of its name. This means Git can see your change but has not recorded it yet.
+
+2. In the terminal, run:
+
+   ```powershell
+   git diff
+   ```
+
+   Git shows each change. Lines that start with `-` were removed. Lines that start with `+` were added. For example:
+
+   ```text
+   -# How to make a carbonara
+   +# How to make carbonara
+   ```
+
+   Your output will show your own changes.
+
+3. If the bottom of the terminal shows `:` instead of a prompt, press `q` to return to the prompt.
+
+### 4. Stage your change
+
+Tell Git which changes to include in your next save point.
+
+1. In the terminal, run:
+
+   ```powershell
+   git add practice.md
+   ```
+
+   Replace `practice.md` with the name of the file you changed. Git prints nothing, which means it worked.
+
+2. In the terminal, run:
+
+   ```powershell
+   git status
+   ```
+
+   Your file now appears under `Changes to be committed`. Before, it was under `Changes not staged for commit`.
+
+### 5. Commit your change
+
+A commit records your staged change, with a short message that says what you changed.
+
+1. In the terminal, run:
+
+   ```powershell
+   git commit -m "Update recipe title and ingredients"
+   ```
+
+   Replace the text in quotation marks with a short sentence that describes your change. Start with a verb, for example "Fix", "Add" or "Update".
+
+   Git prints the branch name, a short code for the commit, and a summary:
+
+   ```text
+   [improve-recipe-notes de1a399] Update recipe title and ingredients
+    1 file changed, 2 insertions(+), 2 deletions(-)
+   ```
+
+   Your code and numbers will be different.
+
+2. In the terminal, run:
+
+   ```powershell
+   git log --oneline
+   ```
+
+   Your commit is the top line. It shows your branch name in brackets after `HEAD ->`.
+
+### 6. Push your branch to GitHub
+
+Your commit is only on your computer until you push it. Pushing uploads your branch to GitHub.
+
+1. In the terminal, run:
+
+   ```powershell
+   git push -u origin improve-recipe-notes
+   ```
+
+   Replace `improve-recipe-notes` with the name of your branch.
+
+   Git prints several progress lines. Look for these:
+
+   ```text
+   remote: Create a pull request for 'improve-recipe-notes' on GitHub by visiting:
+   remote:      https://github.com/YOUR-USERNAME/YOUR-REPOSITORY/
+    * [new branch]      improve-recipe-notes -> improve-recipe-notes
+   ```
+
+   Your repository name and link will be different.
+
+2. If a browser window asks you to sign in to GitHub, sign in and approve the request. Then return to the terminal.
+
+### 7. Open the pull request
+
+A pull request asks someone to review your branch before it is merged into `main`.
+
+1. In your repository on GitHub, refresh the page. A yellow banner appears with the name of your branch.
+
+2. Select **Compare & pull request**.
+
+   The page shows `base: main` and `compare:` with your branch name. A green message says **Able to merge**.
+
+3. Check the title. GitHub fills it in with your commit message. Change it if you want a clearer one.
+
+4. In the description box, write one or two sentences that tell the reviewer what you changed and why. For example: `Updates the recipe title and the first ingredient.`
+
+5. Select **Create pull request**.
+
+### 8. Check that your pull request is open
+
+1. Look at the top of the page. You should see:
+
+   - Your title and the pull request number, for example `#2`
+   - A green **Open** label
+   - A line that says `wants to merge 1 commit into main from` and your branch name
+
+2. Select the **Files changed** tab.
+
+   GitHub shows each file you changed. Lines you removed are red and start with `-`. Lines you added are green and start with `+`.
+
+3. Do not select **Merge pull request** yet. A reviewer normally checks your change first.
+
+Your pull request is open. A reviewer can now read your change and leave comments.
