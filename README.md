@@ -33,4 +33,4 @@ Someone who has Git installed and a GitHub account, and has never opened a pull 
 - Tested by the author, and not yet by outside readers.
 - Windows and VS Code only.
 - Based on the GitHub interface as of November 2026. Screens may change.
-- The time estimate in the guide is a placeholder until readers have tested it.
+- The time estimate in the guide (about 15 minutes) is the author's estimate and has not been timed with outside readers.
