@@ -4,28 +4,46 @@ Propose a change to a file so that someone can review it before it becomes part 
 
 ## Before you start
 
-You need:
+Set up these four things first. Each one says how to check it.
 
-- Git for Windows installed. To check, run `git --version`.
-- A GitHub account, and you are signed in.
-- A repository on your computer that is connected to a repository on GitHub.
-- VS Code, with the repository folder open.
-- The VS Code terminal open in the repository folder.
-- The `main` branch selected, with no unsaved changes.
+1. **A GitHub account.** Open github.com. You should be signed in.
 
-> **Note:** The examples in this guide use a file called `practice.md` and a branch called `improve-recipe-notes`. Use the names from your own repository.
+2. **VS Code, with your repository folder open.** In VS Code, choose **File → Open Folder** and select your repository folder.
 
-### Check your starting point
+3. **The terminal.** In VS Code, press `` Ctrl+` `` to open the terminal. This is where you type commands.
 
-1. In VS Code, press `` Ctrl+` `` to open the terminal.
+4. **Git for Windows.** In the terminal, run:
 
-2. In the terminal, run:
+   ```powershell
+   git --version
+   ```
+
+   Git prints a version number, for example `git version 2.56.1.windows.1`. Your number will be different.
+
+### Check your repository
+
+Your repository needs to be connected to GitHub. You also need to be on the `main` branch, with no changes waiting.
+
+1. In the terminal, run:
 
    ```powershell
    git status
    ```
 
-   The first line should say `On branch main`. If it shows another branch name, run `git switch main`.
+   You should see:
+
+   ```text
+   On branch main
+   Your branch is up to date with 'origin/main'.
+
+   nothing to commit, working tree clean
+   ```
+
+   - `On branch main` means you are on the `main` branch. If it shows another name, run `git switch main`.
+   - `Your branch is up to date with 'origin/main'` means your repository is connected to GitHub.
+   - If that line is missing, run `git remote -v`. You should see a web address that starts with `https://github.com/`. If nothing is printed, your repository is not connected to GitHub yet.
+
+> **Note:** The examples in this guide use a file called `practice.md` and a branch called `improve-recipe-notes`. Use the names from your own repository.
 
 ## Steps
 
@@ -96,7 +114,9 @@ Staging tells Git which changes to include in your next commit, which is a saved
    git add practice.md
    ```
 
-   Replace `practice.md` with the name of the file you changed. Git prints nothing, which means it worked.
+   Replace `practice.md` with the name of the file you changed. Type the name exactly as it appears in the Explorer panel, including capital letters.
+
+   Git prints nothing, so you cannot tell yet whether it worked. Check in the next action.
 
 2. In the terminal, run:
 
@@ -106,6 +126,8 @@ Staging tells Git which changes to include in your next commit, which is a saved
 
    Your file now appears under `Changes to be committed`. Before, it was under `Changes not staged for commit`.
 
+   If the file is still under `Changes not staged for commit`, check the spelling of the file name and run the `git add` command again.
+   
 ### 5. Commit your change
 
 A commit records your staged change, with a short message that says what you changed.
