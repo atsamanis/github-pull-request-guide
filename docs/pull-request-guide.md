@@ -1,6 +1,6 @@
 # How to open a pull request on GitHub (Windows, VS Code)
 
-Propose a change to a file so that someone can review it before it is merged. By the end, you will have a pull request open on GitHub. About 15 minutes.
+Propose a change to a file so that someone can review it before it becomes part of the main version of the project. Adding a change to the main version is called merging. By the end of this guide, you will have a pull request open on GitHub. About 15 minutes.
 
 ## Before you start
 
@@ -13,11 +13,25 @@ You need:
 - The VS Code terminal open in the repository folder.
 - The `main` branch selected, with no unsaved changes.
 
+> **Note:** The examples in this guide use a file called `practice.md` and a branch called `improve-recipe-notes`. Use the names from your own repository.
+
+### Check your starting point
+
+1. In VS Code, press `` Ctrl+` `` to open the terminal.
+
+2. In the terminal, run:
+
+   ```powershell
+   git status
+   ```
+
+   The first line should say `On branch main`. If it shows another branch name, run `git switch main`.
+
 ## Steps
 
 ### 1. Create a branch
 
-A branch keeps your change separate from the main version, so a reviewer can look at it first.
+A branch is a separate line of work. It keeps your change apart from the main version of the project, called `main`, so a reviewer can look at it first.
 
 **Note:** Replace `improve-recipe-notes` with a short name for your change. Use lowercase letters and hyphens, with no spaces.
 
@@ -74,7 +88,7 @@ Before you record your change in Git, check exactly what changed.
 
 ### 4. Stage your change
 
-Tell Git which changes to include in your next save point.
+Staging tells Git which changes to include in your next commit, which is a saved version of your work.
 
 1. In the terminal, run:
 
@@ -119,7 +133,13 @@ A commit records your staged change, with a short message that says what you cha
    git log --oneline
    ```
 
-   Your commit is the top line. It shows your branch name in brackets after `HEAD ->`.
+   Your commit is the top line. Your branch name appears in parentheses after `HEAD ->`. For example:
+
+   ```text
+   de1a399 (HEAD -> improve-recipe-notes) Update recipe title and ingredients
+   ```
+
+   Older commits are listed below it.
 
 ### 6. Push your branch to GitHub
 
@@ -137,7 +157,7 @@ Your commit is only on your computer until you push it. Pushing uploads your bra
 
    ```text
    remote: Create a pull request for 'improve-recipe-notes' on GitHub by visiting:
-   remote:      https://github.com/YOUR-USERNAME/YOUR-REPOSITORY/
+   remote:      https://github.com/YOUR-USERNAME/YOUR-REPOSITORY/pull/new/improve-recipe-notes
     * [new branch]      improve-recipe-notes -> improve-recipe-notes
    ```
 
@@ -155,7 +175,7 @@ A pull request asks someone to review your branch before it is merged into `main
 
    The page shows `base: main` and `compare:` with your branch name. A green message says **Able to merge**.
 
-3. Check the title. GitHub fills it in with your commit message. Change it if you want a clearer one.
+3. Check the title. If your branch has one commit, GitHub fills in the title with your commit message. Change it if you want a clearer one.
 
 4. In the description box, write one or two sentences that tell the reviewer what you changed and why. For example: `Updates the recipe title and the first ingredient.`
 
@@ -176,6 +196,18 @@ A pull request asks someone to review your branch before it is merged into `main
 3. Do not select **Merge pull request** yet. A reviewer normally checks your change first.
 
 Your pull request is open. A reviewer can now read your change and leave comments.
+
+## What to do next
+
+- **If you need to change something,** edit the file, then stage, commit and push again to the same branch. Your open pull request updates by itself with the new commit.
+- **After a reviewer merges your pull request,** update your computer. In the terminal, run:
+
+  ```powershell
+  git switch main
+  git pull
+  ```
+
+- **To delete the finished branch,** run `git branch -d` followed by your branch name.
 
 ## Troubleshooting
 
