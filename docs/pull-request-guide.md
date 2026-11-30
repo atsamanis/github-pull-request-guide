@@ -45,6 +45,13 @@ Your repository needs to be connected to GitHub. You also need to be on the `mai
 
 > **Note:** The examples in this guide use a file called `practice.md` and a branch called `improve-recipe-notes`. Use the names from your own repository.
 
+### Not covered in this guide
+
+This guide does not explain these topics. GitHub Docs does:
+
+- **Copying a repository from GitHub to your computer:** [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
+- **Merging a pull request:** [Merging a pull request](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request)
+
 ## Steps
 
 ### 1. Create a branch
